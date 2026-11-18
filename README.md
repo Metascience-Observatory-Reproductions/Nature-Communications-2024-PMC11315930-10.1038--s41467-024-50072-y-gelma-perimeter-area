@@ -12,6 +12,10 @@
 
 Sergei Butenko, Raji R. Nagalla, Christian F. Guerrero-Juarez, Francesco Palomba, Li-Mor David, Ronald Q. Nguyen, Denise Gay, Axel A. Almet, Michelle A. Digman, Qing Nie, Philip O. Scumpia, Maksim V. Plikus, Wendy F. Liu. "Hydrogel crosslinking modulates macrophages, fibroblasts, and their communication, during wound healing". *Nature Communications* 15, 6820 (2024). DOI: [10.1038/s41467-024-50072-y](https://doi.org/10.1038/s41467-024-50072-y). Europe PMC: [PMC11315930](https://europepmc.org/article/PMC/PMC11315930).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 The sheet `Fig. Sup. 9c` of the Source Data workbook (`41467_2024_50072_MOESM4_ESM.xlsx`, listed in the article as "Source Data") is titled "perimeter/area all". It has 100 rows (`cell# 1` to `cell# 100`) and 10 columns of values with at most 3 decimals: `lo-GelMA` Vehicle, `hi-GelMA` Vehicle, then (under a merged `lo-GelMA` header) α-CD18, α-CD11c, α-CD18+CD11c, α-CD11b, α-CD11a, α-CD51, Iso Ctrl and CD (presumably Cytoch.D, cytochalasin D, the label of the last violin). The sheet is transcribed in `gelma_perimeter_area.csv`.
@@ -208,7 +212,3 @@ cd rngdetect_replay_kit && python replay.py && Rscript replay.R
 ```
 
 **Funding stated** (Acknowledgements). "This work was supported by the National Institutes of Health: National Institute of Allergy and Infectious Disease (NIAID) Grant Number 1R01AI151301 (W.F.L.), National Institute of Arthritis and Musculoskeletal and Skin Diseases (NIAMS) Grant Number 1R21AR077288 (W.F.L.), P30AR075047 Skin Biology Resource Center Seed Grant (W.F.L., M.V.P., Q.N.), R01AR079150 and U01AR073159 (Q.N. and M.V.P.), National Science Foundation grant DMS1763272 (Q.N.), a Simons Foundation grant (594598, Q.N.), LEO Foundation grants LF-AW-RAM-19-400008 and LF-OC-20-000611 (M.V.P.), Horizon Europe grant 101137006 (M.V.P.) and W.M. Keck Foundation grant WMKF-5634988 (M.V.P.). We also acknowledge NIH Office of Director (OD) Grant S10OD025064 to E.L.B. for support of a confocal microscope facility, which enabled imaging work."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
