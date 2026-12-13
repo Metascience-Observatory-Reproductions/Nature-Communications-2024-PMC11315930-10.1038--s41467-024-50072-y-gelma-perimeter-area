@@ -112,6 +112,33 @@ Generated values are rounded to 3 decimals; `compare.csv` has the unrounded valu
 
 The violins for hi, CD18, CD18+11c, CD11c and Cytoch.D agree with the sheet to within about 0.005 in median and at both ends of the range. The lo, CD51, CD11a, CD11b and Isotype violins do not: their medians are 0.015 to 0.028 lower than the sheet's, and the range differs at one or both ends (lo: 0.086-0.220 against 0.107-0.242; CD51: 0.084-0.222 against 0.082-0.274). All five of these columns are among the reproduced ones. The numbers are read from the image.
 
+### Shape comparison
+
+The figure in the Supplementary Information PDF is one embedded raster image (about 900 dpi), not vector graphics. `violin_comparison.py` traces each violin's outline from it, calibrates it to the y axis, and compares its shape with a violin drawn from the sheet's column the way GraphPad Prism draws them (kernel density, cut at the column's minimum and maximum, median and quartile lines). The results are in `violin_comparison.csv`.
+
+![Published Supplementary Fig. 9c above violins drawn from the Source Data sheet](violin_published_vs_regenerated.png)
+
+![Violins drawn from the Source Data sheet (blue) over the published violins (faded)](violin_overlay.png)
+
+| violin | reproduced | centre of the plotted violin | mean in the sheet | shape match with the sheet (r) |
+|---|---|---|---|---|
+| lo | yes | 0.157 | 0.179 | 0.74 |
+| hi | yes | 0.080 | 0.076 | 0.95 |
+| CD18 | yes | 0.078 | 0.074 | 0.93 |
+| CD11c | no | 0.086 | 0.085 | 0.95 |
+| CD18+11c | yes | 0.081 | 0.079 | 0.97 |
+| CD51 | yes | 0.150 | 0.183 | 0.55 |
+| CD11a | yes | 0.159 | 0.182 | 0.75 |
+| CD11b | yes | 0.160 | 0.170 | 0.90 |
+| Isotype | yes | 0.160 | 0.183 | 0.81 |
+| Cytoch.D | no | 0.092 | 0.093 | 0.94 |
+
+- **Five published violins were drawn from the sheet's values.** hi, CD18, CD11c, CD18+11c and Cytoch.D match the sheet in centre and range to within about 0.005, and they show the same distinctive features: the small bump near 0.10-0.12 at the top of hi, the long upper tail of CD11c, and the separate lower lobe of Cytoch.D. Three of them (hi, CD18 and CD18+11c) are columns the generator reproduces, so the published figure itself, not only the Source Data file, shows generated values for those groups.
+- **The other five were drawn from different values.** lo, CD51, CD11a, CD11b and Isotype are centred 0.010 to 0.033 lower than the sheet's columns and their ranges differ. All five are columns the generator reproduces.
+- **Not compared.** Spread: the plotted quartile lines are narrower than the sheet's quartiles for every violin, including the five that match, so the dashed lines are not used here. Shifting the sheet up or down improves the match of the five mismatched violins (`shape_r_shifted` in the CSV), but smooth single-peaked shapes correlate well with each other in general, so this does not show that they are shifted copies of the sheet.
+
+The published panel is reproduced from Butenko et al., *Nature Communications* 15, 6820 (2024), Supplementary Fig. 9c, under the article's CC BY 4.0 licence.
+
 ## Not explained
 
 - **α-CD11c and CD (Cytoch.D) columns.** They do not reproduce, and neither do their two ascending runs. `rngdetect screen` on the ten columns and on each of these two columns' two runs separately (`screen/`) found no match for them in any indexed generator and seed, ordered or sorted; it reported only the eight blocks above. The sorting could come from a different source or procedure; this repository does not tell.
@@ -196,8 +223,10 @@ cover the rest of the reproduction.
 | `compare.csv` | published, generated and difference for the 8 reproduced columns |
 | `checks.py` | the supporting observations |
 | `figure_readings.py`, `figure_readings.csv` | medians and extremes read off the published violin plot |
+| `violin_comparison.py`, `violin_comparison.csv` | traces the published violins and compares their shapes with the sheet (needs `pdfimages`, `pillow`, `matplotlib`) |
+| `violin_published_vs_regenerated.png`, `violin_overlay.png` | the comparison images written by `violin_comparison.py` |
 | `screen/` | the `rngdetect screen` input and output for all ten columns and the two sorted runs |
-| `requirements.txt` | `numpy`, `scipy` |
+| `requirements.txt` | `numpy`, `scipy`, `pillow`, `matplotlib` |
 | `sources/` | the workbook and the Supplementary Information PDF (not committed) |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, `replay.R`, and the `compare.csv` they write |
 
@@ -207,6 +236,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python violin_comparison.py   # needs sources/ and pdfimages (poppler)
 Rscript replay.R
 cd rngdetect_replay_kit && python replay.py && Rscript replay.R
 ```
