@@ -36,7 +36,7 @@ set.seed(123)
 lo        <- round(rnorm(100, 0.17667, 0.03),    3)   # lo-GelMA Vehicle        draws   0-99
 hi        <- round(rnorm(100, 0.0775,  0.015),   3)   # hi-GelMA Vehicle        draws 100-199
 cd18      <- round(rnorm(100, 0.0725,  0.0155),  3)   # α-CD18                  draws 200-299
-          <-       rnorm(100)                         # draws 300-399: no column reproduces (α-CD11c slot)
+skip      <-       rnorm(100)                         # draws 300-399: no column reproduces (α-CD11c slot)
 cd18_11c  <- round(rnorm(100, 0.0775,  0.01),    3)   # α-CD18+ CD11c           draws 400-499
 cd51      <- round(rnorm(100, 0.18464, 0.03666), 3)   # α-CD51                  draws 500-599
 cd11a     <- round(rnorm(100, 0.18666, 0.03),    3)   # α-CD11a                 draws 600-699
